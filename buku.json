@@ -1,0 +1,56 @@
+[
+  {
+    "id": "BK-01",
+    "judul": "Filosofi Teras",
+    "penulis": "Henry Manampiring",
+    "kategori": "Pengembangan Diri",
+    "rating": 4.9,
+    "deskripsi": "Pengantar filsafat Stoikisme yang dikemas ringan dan relevan untuk mengatasi kecemasan di era modern.",
+    "cover": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": "BK-02",
+    "judul": "Laut Bercerita",
+    "penulis": "Leila S. Chudori",
+    "kategori": "Fiksi Sejarah",
+    "rating": 4.8,
+    "deskripsi": "Kisah persahabatan, keluarga, dan perjuangan aktivis mahasiswa pada masa kelam tahun 1998.",
+    "cover": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": "BK-03",
+    "judul": "Clean Code",
+    "penulis": "Robert C. Martin",
+    "kategori": "Teknologi & Pemrograman",
+    "rating": 4.7,
+    "deskripsi": "Panduan praktis menulis kode program yang rapi, mudah dibaca, dan mudah dipelihara oleh developer.",
+    "cover": "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": "BK-04",
+    "judul": "Atomic Habits",
+    "penulis": "James Clear",
+    "kategori": "Pengembangan Diri",
+    "rating": 4.9,
+    "deskripsi": "Cara membangun kebiasaan baik dan menghilangkan kebiasaan buruk melalui perubahan kecil sebesar 1% setiap hari.",
+    "cover": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": "BK-05",
+    "judul": "Bumi Manusia",
+    "penulis": "Pramoedya Ananta Toer",
+    "kategori": "Fiksi Sejarah",
+    "rating": 4.9,
+    "deskripsi": "Roman tetralogi Buru yang mengisahkan pergolakan Minke di tengah kolonialisme Hindia Belanda awal abad ke-20.",
+    "cover": "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": "BK-06",
+    "judul": "The Pragmatic Programmer",
+    "penulis": "Andrew Hunt & David Thomas",
+    "kategori": "Teknologi & Pemrograman",
+    "rating": 4.8,
+    "deskripsi": "Kumpulan filosofi dan praktik terbaik untuk menjadi pengembang perangkat lunak yang adaptif dan profesional.",
+    "cover": "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=400&q=80"
+  }
+]

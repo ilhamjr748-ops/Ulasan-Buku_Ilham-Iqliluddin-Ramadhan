@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PustakaILHAM - Informasi & Ulasan Buku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header class="clay-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge">📚</div>
+        <div>
+          <h1>PustakaILHAM</h1>
+          <p class="subtitle">Portal Informasi & Ulasan Buku Interaktif</p>
+        </div>
+      </div>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="#beranda" class="clay-pill">Beranda</a></li>
+          <li><a href="#katalog" class="clay-pill">Katalog Buku</a></li>
+          <li><a href="#form-ulasan" class="clay-pill">Tulis Ulasan</a></li>
+          <li><a href="#daftar-ulasan" class="clay-pill">Ulasan Pembaca</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero / Beranda -->
+    <section id="beranda" class="clay-card hero-section">
+      <div class="hero-content">
+        <span class="tag-badge">Pemrograman Web 1 •</span>
+        <h2>Temukan Bacaan Terbaik & Bagikan Ulasanmu</h2>
+        <p>
+          PustakaILHAM menyajikan informasi buku pilihan lengkap dengan kategori, sinopsis, rating penilaian,
+          serta ruang interaktif bagi pembaca untuk menulis dan mengelola ulasan secara langsung.
+        </p>
+        <div class="hero-actions">
+          <a href="#katalog" class="clay-btn btn-coral">Jelajahi Katalog</a>
+          <button type="button" id="btn-load-ajax" class="clay-btn btn-mint">
+            Muat Katalog via AJAX (JSON)
+          </button>
+        </div>
+        <div id="ajax-status" class="status-banner" style="display: none;"></div>
+      </div>
+      <div class="hero-visual">
+        <div class="clay-stat-box bg-yellow">
+          <span class="stat-num" id="total-buku">4</span>
+          <span class="stat-label">Koleksi Buku</span>
+        </div>
+        <div class="clay-stat-box bg-lavender">
+          <span class="stat-num" id="total-ulasan">2</span>
+          <span class="stat-label">Ulasan Pembaca</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Buku -->
+    <section id="katalog" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Katalog & Informasi Buku</h2>
+          <p>Pilih kategori atau cari judul buku untuk melihat detail dan penilaian.</p>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="search-buku" class="clay-input" placeholder="Cari judul atau penulis..." />
+          <select id="filter-kategori" class="clay-input">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Pengembangan Diri">Pengembangan Diri</option>
+            <option value="Fiksi Sejarah">Fiksi Sejarah</option>
+            <option value="Teknologi & Pemrograman">Teknologi & Pemrograman</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="daftar-buku" class="book-grid">
+        <!-- Kartu buku dirender lewat JavaScript -->
+      </div>
+
+      <!-- Panel Detail Buku (Toggle dengan jQuery) -->
+      <article id="panel-detail-buku" class="clay-card detail-panel" style="display: none;">
+        <div class="detail-header">
+          <h3 id="detail-judul">Judul Buku</h3>
+          <button type="button" id="tutup-detail" class="clay-btn btn-coral btn-sm">Tutup Detail ✕</button>
+        </div>
+        <div class="detail-body">
+          <img id="detail-cover" src="" alt="Sampul Buku" class="detail-img" />
+          <div class="detail-info">
+            <p><strong>ID Buku:</strong> <span id="detail-id"></span></p>
+            <p><strong>Penulis:</strong> <span id="detail-penulis"></span></p>
+            <p><strong>Kategori:</strong> <span id="detail-kategori" class="tag-badge"></span></p>
+            <p><strong>Rating Penilaian:</strong> <span id="detail-rating" class="rating-pill"></span></p>
+            <p class="detail-desc" id="detail-deskripsi"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Formulir Ulasan Pembaca -->
+    <section id="form-ulasan" class="clay-card form-section">
+      <h2>Formulir Penilaian & Ulasan Buku</h2>
+      <p>Isi formulir di bawah ini untuk menambahkan ulasan pembaca baru. Kolom bertanda <span class="required">*</span> wajib diisi.</p>
+
+      <div id="form-notifikasi" class="status-banner" style="display: none;"></div>
+
+      <form id="ulasanForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="namaPembaca">Nama Lengkap Pembaca <span class="required">*</span></label>
+            <input type="text" id="namaPembaca" class="clay-input" placeholder="Contoh: Raka Pratama" required />
+            <small class="error-msg" id="err-nama"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="emailPembaca">Alamat Email <span class="required">*</span></label>
+            <input type="email" id="emailPembaca" class="clay-input" placeholder="contoh@email.com" required />
+            <small class="error-msg" id="err-email"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="teleponPembaca">Nomor Telepon / WhatsApp <span class="required">*</span></label>
+            <input type="tel" id="teleponPembaca" class="clay-input" placeholder="081234567890" required />
+            <small class="error-msg" id="err-telepon"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="pilihBuku">Pilih Judul Buku <span class="required">*</span></label>
+            <select id="pilihBuku" class="clay-input" required>
+              <option value="">-- Pilih Buku --</option>
+            </select>
+            <small class="error-msg" id="err-buku"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="ratingBuku">Penilaian (1 - 5 Bintang) <span class="required">*</span></label>
+            <select id="ratingBuku" class="clay-input" required>
+              <option value="">-- Beri Rating --</option>
+              <option value="5">⭐⭐⭐⭐⭐ (5 - Sangat Bagus)</option>
+              <option value="4">⭐⭐⭐⭐ (4 - Bagus)</option>
+              <option value="3">⭐⭐⭐ (3 - Cukup)</option>
+              <option value="2">⭐⭐ (2 - Kurang)</option>
+              <option value="1">⭐ (1 - Sangat Kurang)</option>
+            </select>
+            <small class="error-msg" id="err-rating"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="tanggalBaca">Tanggal Selesai Membaca <span class="required">*</span></label>
+            <input type="date" id="tanggalBaca" class="clay-input" required />
+            <small class="error-msg" id="err-tanggal"></small>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="isiUlasan">Komentar / Ulasan Buku <span class="required">*</span></label>
+          <textarea id="isiUlasan" rows="4" class="clay-input" placeholder="Tuliskan pendapat, kelebihan, atau kesan setelah membaca buku ini..." required></textarea>
+          <small class="error-msg" id="err-ulasan"></small>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="clay-btn btn-coral">Kirim Ulasan</button>
+          <button type="reset" id="btn-reset-form" class="clay-btn btn-yellow">Reset Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Daftar Ulasan Pembaca -->
+    <section id="daftar-ulasan" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Daftar Ulasan Pembaca</h2>
+          <p>Ulasan tersimpan otomatis di browser (localStorage) dan dapat dihapus kapan saja.</p>
+        </div>
+        <div class="filter-bar">
+          <select id="filter-rating-ulasan" class="clay-input">
+            <option value="0">Semua Rating</option>
+            <option value="5">5 Bintang</option>
+            <option value="4">4 Bintang</option>
+            <option value="3">3 Bintang ke Bawah</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="container-ulasan" class="review-grid">
+        <!-- Daftar ulasan dirender di sini -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="clay-footer">
+    <div class="container">
+      <p>&copy; 2026 PustakaILHAM — Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
