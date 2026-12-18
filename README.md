@@ -6,6 +6,9 @@
 - **Kelas:** 05SISE001 SI
 - **Nomor Absensi:** 10
 - **Tema Proyek:** Tema 10 — Website Informasi dan Ulasan Buku
+## Link Video Penjelasan Website Informasi dan Ulasan Buku
+**LINK VIDEO** https://drive.google.com/drive/folders/1_HezNHv2mYikRxJHewqmx-n2Bf2Ub9rx?usp=sharing
+**LINK GITHUB**
 
 ## Deskripsi & Tujuan Pengembangan
 **PustakaILHAM** adalah aplikasi web interaktif bertema *Full Thick Claymorphism* yang dirancang untuk membantu pembaca menemukan informasi katalog buku (judul, penulis, kategori, rating, dan sinopsis) sekaligus memberikan penilaian serta ulasan pembaca secara langsung.
